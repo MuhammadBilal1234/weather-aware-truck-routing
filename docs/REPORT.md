@@ -6,7 +6,7 @@
 |---|---|
 | GitHub repository | https://github.com/MuhammadBilal1234/weather-aware-truck-routing |
 | Hosted app | https://weather-aware-truck-routing-three-kappa.vercel.app |
-| Walkthrough video (5 min 14 s) | https://www.loom.com/share/66e26858b2604ca3b128677369418595 |
+| Walkthrough video (5 min 14 s) | https://www.loom.com/share/2b9a0136ccf74d49bc9cd9b6d9b57efa |
 
 Questionnaire: https://careers.spotter.ai/questionnaires/8d5ef42c-ebc7-4b53-adcb-f33a5eb4f866/736b8814-7380-47a3-8ff1-58f4436a72cc (not submitted; paste the links above).
 
