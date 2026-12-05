@@ -13,7 +13,7 @@ const [appUrl, audioDir, outDir] = process.argv.slice(2)
 const durations = Object.fromEntries(
   JSON.parse(fs.readFileSync(path.join(audioDir, 'durations.json'), 'utf8')).map((d) => [d.id, d.duration]),
 )
-const REPO = 'https://github.com/mbilalkazmi-collab/weather-aware-truck-routing'
+const REPO = 'https://github.com/MuhammadBilal1234/weather-aware-truck-routing'
 const W = 1440
 const H = 900
 

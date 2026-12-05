@@ -67,7 +67,7 @@ WHITENOISE_ROOT = FRONTEND_DIST if FRONTEND_DIST.exists() else None
 # External services (all keyless). Override via env to point at self-hosted instances.
 HTTP_USER_AGENT = os.environ.get(
     "HTTP_USER_AGENT",
-    "weather-aware-truck-routing/1.0 (+https://github.com/mbilalkazmi-collab/weather-aware-truck-routing)",
+    "weather-aware-truck-routing/1.0 (+https://github.com/MuhammadBilal1234/weather-aware-truck-routing)",
 )
 NOMINATIM_URL = os.environ.get("NOMINATIM_URL", "https://nominatim.openstreetmap.org")
 OSRM_URL = os.environ.get("OSRM_URL", "https://router.project-osrm.org")
