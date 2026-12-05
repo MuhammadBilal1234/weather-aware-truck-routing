@@ -84,4 +84,8 @@ it('shows checkpoint ETA, risk, weather units, and the risk reason', () => {
   ])
   fireEvent.click(checkpoint)
   expect(onFocus).toHaveBeenCalledExactlyOnceWith(0)
+  checkpoint.focus()
+  expect(checkpoint).toHaveFocus() // reachable by keyboard
+  fireEvent.keyDown(checkpoint, { key: 'Enter' })
+  expect(onFocus).toHaveBeenCalledTimes(2)
 })

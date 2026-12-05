@@ -27,7 +27,18 @@ export default function CheckpointTable({ route, intervalMi, onFocus }: Props) {
           </thead>
           <tbody>
             {route.checkpoints.map((c, i) => (
-              <tr key={i} title={c.reasons.join('; ') || 'Show on map'} onClick={() => onFocus(i)}>
+              <tr
+                key={i}
+                title={c.reasons.join('; ') || 'Show on map'}
+                tabIndex={0}
+                onClick={() => onFocus(i)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    onFocus(i)
+                  }
+                }}
+              >
                 <td>{c.mile.toFixed(0)}</td>
                 <td>{formatTime(c.eta)}</td>
                 <td>

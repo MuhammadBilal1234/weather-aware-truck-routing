@@ -82,3 +82,8 @@ Bugs found in browser QA: a rate-limited detour aborted the remaining detours (*
 7. Walkthrough recorder could race the 10 mi re-plan and assumed 3 routes — **fixed** (waits for "every 10 mi"; loops over the actual cards).
 8. `build.sh` swallowed `timeline.json` errors — **fixed** (explicit check, paths passed as arguments).
 9. `.vercel/` not ignored — **fixed**.
+
+### Hosted QA (Vercel)
+1. Checkpoint rows were not reachable by keyboard — **fixed** (rows are focusable; Enter/Space opens the checkpoint; test).
+2. Clicking the same row again did not reopen a closed popup — **fixed** (each pick is a new focus value).
+3. After resizing the window from desktop to phone width, the routes could fall outside the map — *rejected*: re-fitting on every resize would undo the driver's own pan and zoom; the map is fitted on each new plan.
