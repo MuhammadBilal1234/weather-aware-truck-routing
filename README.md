@@ -2,7 +2,7 @@
 
 A React + Django app that helps a truck driver choose the safest route. It weighs forecast **wind, rain and snow at the truck's ETA** at each checkpoint, the **load weight**, and **travel time**.
 
-- **Live app:** _see "Hosted app" below_
+- **Live app:** https://weather-aware-truck-routing-three-kappa.vercel.app
 - **Stack:** Django 6 + Django REST Framework · React 19 + Vite + TypeScript · MapLibre GL
 - **APIs (all free, no keys):** OSRM (routing), Nominatim (geocoding), Open-Meteo (hourly forecast)
 
@@ -138,4 +138,6 @@ The response holds `routes[]` (distance, duration, arrival, geometry, `checkpoin
 
 ## Hosted app
 
-See [docs/REPORT.md](docs/REPORT.md) for the live URL and how it was deployed.
+**https://weather-aware-truck-routing-three-kappa.vercel.app**, on Vercel's free Hobby plan. `vercel.json` serves the React build as static files, and `api/index.py` runs the same Django app as a Python function for `/api/*`. Every push to `main` redeploys. The Dockerfile is the alternative for any container host (CI also publishes it to GHCR).
+
+Free-tier caveat: Open-Meteo's quota is per IP, and Vercel functions share outbound IPs, so a busy period can return the "rate limited, retry in a minute" message.

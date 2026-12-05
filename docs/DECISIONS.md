@@ -47,7 +47,7 @@ Each entry: the choice, then a one-line reason. The applicant was unavailable du
 ## Review log
 Code review at each milestone; findings and how each was handled:
 
-### Backend milestone (commit 49dbc18)
+### Backend milestone (commit adef274)
 1. No Travel tail < 0.05 mi rounded away in ranking — **fixed** (round up; test `test_tiny_no_travel_tail_still_ranks_worse`).
 2. Heatmap index returned 4 at rain 1.00 / snow 3.0 — **fixed** (inclusive Severe top edge; boundary tests).
 3. Non-JSON / Nominatim error bodies caused 500s — **fixed** (`UpstreamError` → 502; tests).
@@ -59,7 +59,7 @@ Code review at each milestone; findings and how each was handled:
 9. Dead code / duplicate ≥ 55 mph reason — **fixed**; *rejected* inlining `Path._interpolate`: one private helper keeps `at_distance` readable.
 10. Missing tests — **added** (time-varying forecast at ETA, non-UTC offsets, > 7 days, index edges, load-rule precedence, detour dedup).
 
-### Frontend milestone (commit 3067c35)
+### Frontend milestone (commit a7e4ac6)
 1. Map clicks on overlapping layers fired several handlers — **fixed** (one click handler using `queryRenderedFeatures`, checkpoints first).
 2. Changing the interval re-planned with an invalid form — **fixed** (`reportValidity()` before re-planning; same interval is a no-op).
 3. Tiny risk miles showed as "0.0" — **fixed** (`<0.1` label).
@@ -72,7 +72,7 @@ Code review at each milestone; findings and how each was handled:
 
 Bugs found in browser QA: a rate-limited detour aborted the remaining detours (**fixed**: stop detours on 429, keep found routes), a route with < 2 coordinates crashed the planner (**fixed**: skipped), and checkpoint rows used unstable keys (**fixed**).
 
-### Deploy milestone (commit 82628cb)
+### Deploy milestone (commit 060c9b1)
 1. `DEBUG` defaulted to on — **fixed** (defaults to off; `DJANGO_DEBUG=1` for development; README updated).
 2. Browsers opening `/api/health/` got a 500 (DRF's browsable renderer has no templates) — **fixed** (JSON renderer only; test).
 3. Slow router could push `/api/plan/` past a serverless time limit — **fixed** (detours stop after a 15 s budget and keep the routes found; test). *Rejected* concurrent Open-Meteo batches: a plan needs 2–3 batches, so it adds complexity for little gain.
